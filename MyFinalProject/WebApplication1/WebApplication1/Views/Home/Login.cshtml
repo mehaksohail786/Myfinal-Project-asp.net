@@ -1,0 +1,25 @@
+﻿ @model WebApplication1.Models.UsersModel
+<div class="container d-flex justify-content-center">
+    <div class="col-md-6">
+
+        <form asp-controller="Home" asp-action="Login" method="post" >
+           
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Email</label>
+                <input asp-for="Email" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Email"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Password</label>
+                <input asp-for="Password" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Password"></span>
+            </div>
+          
+            
+            
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+    </div>
+
+</div>

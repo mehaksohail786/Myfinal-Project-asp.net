@@ -1,0 +1,64 @@
+﻿@model WebApplication1.Models.ProductModelBridge
+<h2 class="text-center">Add A New Product</h2>
+
+<div class="container d-flex justify-content-center">
+    <div class="col-md-6">
+
+        <form asp-controller="Admin" asp-action="AddProd" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Product Name</label>
+                <input asp-for="ProductName" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="ProductName"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Product Description</label>
+                <input asp-for="ProductDescription" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="ProductDescription"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Product Price</label>
+                <input asp-for="ProductPrice" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="ProductPrice"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Catagory Id</label>
+                @* <input asp-for="CatagoryId" class="form-control" id="exampleInputEmail1"> *@
+                <select asp-for="CatagoryId" id="op" class="form-control">
+
+                    
+                </select>
+                <span asp-validation-for="CatagoryId"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Product Image</label>
+                <input asp-for="ProductImage" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="ProductImage"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(document).ready(function () {
+       $.ajax({
+           url: '@Url.Action("GetCata","Admin")',
+           type:    "post",
+          
+           success: function (a) {
+           console.log(a)
+
+
+           var option=$("#op")
+               a.forEach(function (data) {
+                    option.append(`<option value="${data.cId}">${data.catagoryName}</option>`)
+               })
+           },
+           error: function () { }
+       })
+    })
+</script>

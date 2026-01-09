@@ -1,0 +1,43 @@
+﻿ @model WebApplication1.Models.UsersModelBridge
+<div class="container d-flex justify-content-center">
+    <div class="col-md-6">
+
+        <form asp-controller="Home" asp-action="Register" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Name</label>
+                <input asp-for="Name" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Name"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Email</label>
+                <input asp-for="Email" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Email"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Password</label>
+                <input asp-for="Password" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Contact</label>
+                <input asp-for="Contact" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Contact"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Gender</label>
+                <input asp-for="Gender" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Gender"></span>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Enter Your Image</label>
+
+                <input asp-for="Image" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="Image"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+    </div>
+
+</div>

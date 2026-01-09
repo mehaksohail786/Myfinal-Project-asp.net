@@ -1,0 +1,19 @@
+﻿@model WebApplication1.Models.CatagoriesModel
+<h2 class="text-center">Add A New Catagory</h2>
+
+<div class="container d-flex justify-content-center">
+    <div class="col-md-6">
+
+        <form asp-controller="Admin" asp-action="AddCata" method="post">
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Catagory Name</label>
+                <input asp-for="CatagoryName" class="form-control" id="exampleInputEmail1">
+                <span asp-validation-for="CatagoryName"></span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+    </div>
+
+</div>
